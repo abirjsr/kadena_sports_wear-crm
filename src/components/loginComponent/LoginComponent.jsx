@@ -11,26 +11,32 @@ import {
 } from "react-icons/md";
 import { Link, useNavigate } from "react-router-dom";
 import gdprCertificate from "../../assets/images/gdrp_certificate.png";
-import loginScreenImg from "../../assets/images/login_screen_img.jpg";
-import propSuiteLightLogo from "../../assets/images/propsuite_light_logo.png";
 import sslCertificate from "../../assets/images/ssl_certificate.png";
+import { getTokenFromLoginResponse, setAuthToken } from "../../utils/auth";
 import { loginAPi } from "../apiServices/apiServices";
 
 export default function LoginComponent() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("abirjsr21@gmail.com");
+  const [password, setPassword] = useState("abirjsr21");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+
     try {
-      // Bypassing login for development
-      localStorage.setItem("shikderFoundationAuthToken", "dummy-token");
+      const loginResponse = await loginAPi(email, password);
+      const token = getTokenFromLoginResponse(loginResponse);
+
+      if (!token) {
+        throw new Error("Login succeeded but no token was returned.");
+      }
+
+      setAuthToken(token);
       navigate("/dashboard");
     } catch (err) {
-      console.log(err);
-      setError("Invalid username or password!");
+      setError(err?.message || "Invalid username or password!");
     }
   };
 
@@ -43,7 +49,7 @@ export default function LoginComponent() {
             <div className="w-full h-full text-white text-center flex flex-col gap-20 justify-between bg-black bg-opacity-70 z-[10] p-10 relative">
               {/* <!-- Value Proposition --> */}
               <h2 className="text-[26px] lg:text-[42px] font-bold leading-tight">
-                Your All-in-One Sports Apparel CRM
+                Your All-in-One Kadena Sports Wear Ltd
               </h2>
 
               <div className="flex flex-col gap-3 text-lg font-light">
@@ -76,7 +82,7 @@ export default function LoginComponent() {
                   <span className="text-primaryColor font-medium">
                     over 100+
                   </span>{" "}
-                  sports apparel brands all over the world
+                  sports wear brands all over the world
                 </p>
                 <div className="flex justify-center gap-5 pt-3">
                   <img
@@ -107,7 +113,7 @@ export default function LoginComponent() {
           <div className="w-full lg:w-[65%] h-full flex flex-col gap-7 justify-center items-center">
             <div className="w-[85%] lg:w-[75%] h-auto flex justify-center py-5">
               <h1 className="text-4xl font-bold text-gray-800 tracking-tighter">
-                SPORTS<span className="text-blue-500">CRM</span>
+                KADENA<span className="text-blue-500"> Sports Wear Ltd</span>
               </h1>
             </div>
             <div className="w-full flex flex-col gap-5">

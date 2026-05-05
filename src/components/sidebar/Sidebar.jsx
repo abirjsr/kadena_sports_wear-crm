@@ -40,7 +40,7 @@ import {
 } from "react-icons/hi";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import lightLogo from "../../assets/images/prop_suite_logo.png";
+import { clearAuthToken, getAuthToken } from "../../utils/auth";
 import { DASHBOARD_SIDEBAR_BOTTOM_LINKS } from "../constant/SideBarLinksConstant";
 import DashboardAccordionLink from "../dashboardAccordionLink/DashboardAccordionLink";
 import LoadingScreen from "../loadingScreen/LoadingScreen";
@@ -67,7 +67,7 @@ export default function Sidebar() {
   const [loggingOut, setLoggingOut] = useState(false);
   const navigate = useNavigate();
   const handleLogout = async () => {
-    const token = localStorage.getItem("shikderFoundationAuthToken");
+    const token = getAuthToken();
     if (!token) return;
     if (token) {
       setLoggingOut(true);
@@ -85,7 +85,7 @@ export default function Sidebar() {
         // console.log(err);
       } finally {
         setLoggingOut(false);
-        localStorage.removeItem("shikderFoundationAuthToken");
+        clearAuthToken();
         navigate("/");
       }
     }
@@ -103,7 +103,7 @@ export default function Sidebar() {
     <div className="w-56 min-h-screen bg-gray-900 text-primaryColor flex flex-col justify-between text-sm font-light">
       <div className="px-4 flex items-center overflow-hidden sticky top-0 bg-gray-900 z-[10] pt-2 pb-5">
         <h1 className="text-2xl font-bold text-gray-100 tracking-tighter">
-          SPORTS<span className="text-blue-500">CRM</span>
+          KADENA<span className="text-blue-500"> Sports Wear Ltd</span>
         </h1>
       </div>
 

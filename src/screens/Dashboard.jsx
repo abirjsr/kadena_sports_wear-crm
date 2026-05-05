@@ -7,6 +7,9 @@ import { toast } from "react-toastify";
 import DashboardHeader from "../components/dashboardHeader/DashboardHeader";
 import LoadingScreen from "../components/loadingScreen/LoadingScreen";
 import Sidebar from "../components/sidebar/Sidebar";
+import { clearAuthToken, getAuthToken } from "../utils/auth";
+
+const API_BASE_URL = import.meta.env.VITE_SIKDER_CMS_APP_API;
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -20,15 +23,20 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const token = localStorage.getItem("shikderFoundationAuthToken");
+        const token = getAuthToken();
         if (!token) {
           navigate("/");
           return;
         }
 
-        // Bypass API call for development
-        setUser({ name: "Dummy User", email: "dummy@example.com", role: "Admin" });
+        const response = await axios.get(`${API_BASE_URL}/api/user`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setUser(response.data?.user || response.data?.data || response.data);
       } catch (err) {
+        if (err?.response?.status === 401) {
+          clearAuthToken();
+        }
         toast.error("Error fetching user data", err);
         navigate("/");
       }

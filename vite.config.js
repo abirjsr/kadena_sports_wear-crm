@@ -8,7 +8,7 @@ export default defineConfig({
     port: 3000, // Change this to your desired port number
     proxy: {
       '/api': {
-        target: 'https://estate.theabacuses.com',
+        target: 'http://127.0.0.1:5000',
         changeOrigin: true,
       },
     },

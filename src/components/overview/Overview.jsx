@@ -46,7 +46,7 @@ export default function Overview() {
         // Bypass API call for development
         const dummyCash = [{ balance: 150000, updated_at: "2026-05-01 10:00:00" }];
         const dummyCompany = {
-          institution_name: "Sports Apparel CRM",
+          institution_name: "Kadena Sports Wear Ltd",
           institution_address: "123 Sports Ave",
           institution_phone: "555-1234",
           img_url: "https://via.placeholder.com/150",
